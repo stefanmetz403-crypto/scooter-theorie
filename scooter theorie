@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Scooter Theorie Examen</title>
+<style>
+body { font-family: Arial; background:#f4f4f4; padding:20px; }
+.container { background:#fff; max-width:800px; margin:auto; padding:20px; border-radius:8px; }
+.question { margin-bottom:15px; }
+button { padding:10px 20px; font-size:16px; }
+.pass { color:green; font-weight:bold; }
+.fail { color:red; font-weight:bold; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>🛵 Scooter Theorie Oefenexamen</h1>
+<p>Slaaggrens: 21 van 25</p>
+
+<form id="exam">
+
+<div class="question">
+<p>1. Maximumsnelheid bromfiets?</p>
+<input type="radio" name="q1" value="D">45 km/u<br>
+<input type="radio" name="q1" value="A">25 km/u
+</div>
+
+<div class="question">
+<p>2. Wie gaat voor op gelijkwaardige kruising?</p>
+<input type="radio" name="q2" value="C">Van rechts<br>
+<input type="radio" name="q2" value="B">Van links
+</div>
+
+<div class="question">
+<p>3. Wat moet je doen bij een stopbord?</p>
+<input type="radio" name="q3" value="C">Volledig stoppen<br>
+<input type="radio" name="q3" value="A">Langzaam rijden
+</div>
+
+<button type="button" onclick="check()">Verzenden</button>
+</form>
+
+<p id="result"></p>
+</div>
+
+<script>
+function check() {
+let antwoorden = { q1:"D", q2:"C", q3:"C" };
+let score = 0;
+
+for (let q in antwoorden) {
+let a = document.querySelector('input[name="'+q+'"]:checked');
+if (a && a.value === antwoorden[q]) score++;
+}
+
+let r = document.getElementById("result");
+r.innerHTML = score >= 3 
+? "✅ Geslaagd! Score: " + score 
+: "❌ Gezakt. Score: " + score;
+}
+</script>
+</body>
+</html>
